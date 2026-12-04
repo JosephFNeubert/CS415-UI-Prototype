@@ -10,6 +10,7 @@ import {
   faShieldHalved,
 } from '@fortawesome/free-solid-svg-icons'
 import Main from './components/Main.vue'
+import IncidentDropdown from './components/IncidentDropdown.vue'
 import ResilienceToggle from './components/ResilienceToggle.vue'
 import TabGroup from './components/TabGroup.vue'
 
@@ -24,6 +25,7 @@ const mainTabs = [
 ]
 
 const activeMainTab = ref('raw-data')
+const selectedIncident = ref('Incident 1')
 </script>
 
 <template>
@@ -34,10 +36,7 @@ const activeMainTab = ref('raw-data')
       </div>
 
       <div class="incident-section">
-        <div class="incident-selector" aria-label="Incident">
-          <span>Incident</span>
-          <img src="@/assets/figma-incident-chevron.png" alt="" />
-        </div>
+        <IncidentDropdown v-model="selectedIncident" />
       </div>
 
       <ResilienceToggle />
