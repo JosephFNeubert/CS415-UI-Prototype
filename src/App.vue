@@ -30,7 +30,7 @@ const activeMainTab = ref('raw-data')
   <div class="breachlens-app">
     <aside class="sidebar" aria-label="BreachLens navigation">
       <div class="brand-section">
-        <button type="button" class="brand">BreachLens</button>
+        <div class="brand">BreachLens</div>
       </div>
 
       <div class="incident-section">
