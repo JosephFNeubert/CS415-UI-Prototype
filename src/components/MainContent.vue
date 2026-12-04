@@ -9,13 +9,17 @@ const metrics = [
   { label: 'Status', value: 'Breached' },
 ]
 
-const incidents = [
+const incidentEvents = [
   { time: '2026/11/20 04:23:56:', message: 'Unauthorized sign-in attempt by user72.' },
   {
     time: '2026/11/20 04:26:38:',
     message: 'System flags unauthorized log-in and sends security alert.',
   },
 ]
+
+const incidents = Array.from({ length: 3 }, (_, batch) =>
+  incidentEvents.map((incident, index) => ({ ...incident, id: `${batch}-${index}` })),
+).flat()
 </script>
 
 <template>
@@ -36,8 +40,8 @@ const incidents = [
 
     <section class="timeline-card" aria-labelledby="timeline-heading">
       <h1 id="timeline-heading">Summarized Breach Timeline</h1>
-      <div class="incident-list">
-        <div v-for="incident in incidents" :key="incident.time" class="incident-entry">
+      <div class="incident-list" role="region" aria-label="Breach timeline entries" tabindex="0">
+        <div v-for="incident in incidents" :key="incident.id" class="incident-entry">
           <strong>{{ incident.time }}</strong>
           <span>{{ incident.message }}</span>
         </div>
