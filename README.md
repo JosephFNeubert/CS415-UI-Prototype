@@ -1,6 +1,6 @@
 # CS415-UI-Prototype
 
-This template should help get you started developing with Vue 3 in Vite.
+This project is a UI prototype for CPSC-415 Human-Computer Interaction class. The prototype UI is for our capstone project, BreachLens. UI designed on Figma and implemented via Vue.js. Note that this is a prototype with mock data and does not include all tabs and elements the BreachLens product will include. Created by Hannah Mack, Joseph Neubert, Thomas O'neil, and Josiah Brush.
 
 ## Recommended IDE Setup
 
