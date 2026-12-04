@@ -1,7 +1,11 @@
 <script setup lang="ts">
+import type { IconDefinition } from '@fortawesome/fontawesome-svg-core'
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+
 interface TabItem {
   id: string
   label: string
+  icon?: IconDefinition
 }
 
 withDefaults(
@@ -31,7 +35,8 @@ const emit = defineEmits<{
       :aria-selected="modelValue === item.id"
       @click="emit('update:modelValue', item.id)"
     >
-      {{ item.label }}
+      <FontAwesomeIcon v-if="item.icon" :icon="item.icon" class="tab-icon" aria-hidden="true" />
+      <span>{{ item.label }}</span>
     </button>
   </div>
 </template>

@@ -1,17 +1,26 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import {
+  faClockRotateLeft,
+  faDatabase,
+  faDiagramProject,
+  faFileLines,
+  faFolderOpen,
+  faLaptop,
+  faShieldHalved,
+} from '@fortawesome/free-solid-svg-icons'
 import Main from './components/Main.vue'
 import ResilienceToggle from './components/ResilienceToggle.vue'
 import TabGroup from './components/TabGroup.vue'
 
 const mainTabs = [
-  { id: 'raw-data', label: 'Raw Data' },
-  { id: 'executive-report', label: 'Executive & Analyst Report' },
-  { id: 'capec-mitre', label: 'CAPEC / MITRE' },
-  { id: 'kill-chain', label: 'Kill Chain View' },
-  { id: 'evidence-locker', label: 'Evidence Locker' },
-  { id: 'breach-timeline', label: 'Breach Timeline' },
-  { id: 'machine-forensics', label: 'Infected Machine Forensics' },
+  { id: 'raw-data', label: 'Raw Data', icon: faDatabase },
+  { id: 'executive-report', label: 'Executive & Analyst Report', icon: faFileLines },
+  { id: 'capec-mitre', label: 'CAPEC / MITRE', icon: faShieldHalved },
+  { id: 'kill-chain', label: 'Kill Chain View', icon: faDiagramProject },
+  { id: 'evidence-locker', label: 'Evidence Locker', icon: faFolderOpen },
+  { id: 'breach-timeline', label: 'Breach Timeline', icon: faClockRotateLeft },
+  { id: 'machine-forensics', label: 'Infected Machine Forensics', icon: faLaptop },
 ]
 
 const activeMainTab = ref('raw-data')
