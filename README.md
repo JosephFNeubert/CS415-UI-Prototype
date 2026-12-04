@@ -2,6 +2,8 @@
 
 This project is a UI prototype for CPSC-415 Human-Computer Interaction class. The prototype UI is for our capstone project, BreachLens. UI designed on Figma and implemented via Vue.js. Note that this is a prototype with mock data and does not include all tabs and elements the BreachLens product will include. Created by Hannah Mack, Joseph Neubert, Thomas O'neil, and Josiah Brush.
 
+UI hosted via GitHub Pages: https://josephfneubert.github.io/CS415-UI-Prototype/
+
 ## Recommended IDE Setup
 
 [VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
