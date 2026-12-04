@@ -23,7 +23,9 @@ const incidents = [
     <div class="kpi-row">
       <article v-for="metric in metrics" :key="metric.label" class="kpi-card">
         <div class="kpi-label">{{ metric.label }}</div>
-        <p class="kpi-value">{{ metric.value }}</p>
+        <div class="kpi-value-container">
+          <p class="kpi-value">{{ metric.value }}</p>
+        </div>
       </article>
     </div>
 

@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { faArrowRotateLeft } from '@fortawesome/free-solid-svg-icons'
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import MainContent from './MainContent.vue'
 import TabGroup from './TabGroup.vue'
 
@@ -17,7 +19,10 @@ const activeSubtab = ref('overview')
 <template>
   <main class="main-panel" :data-active-main-tab="activeMainTab">
     <header class="top-bar">
-      <button type="button" class="regenerate-button">Regenerate Report</button>
+      <button type="button" class="regenerate-button">
+        <FontAwesomeIcon :icon="faArrowRotateLeft" aria-hidden="true" />
+        <span>Regenerate Report</span>
+      </button>
       <TabGroup
         v-model="activeSubtab"
         class="subtabs"

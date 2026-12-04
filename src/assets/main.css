@@ -30,6 +30,7 @@ button {
 
 .breachlens-app {
   display: flex;
+  align-items: stretch;
   width: 100%;
   min-width: 980px;
   min-height: 100vh;
@@ -39,13 +40,13 @@ button {
 
 .sidebar {
   display: flex;
-  flex: 0 0 415px;
+  flex: 0 0 380px;
   flex-direction: column;
   gap: 35px;
-  height: 100vh;
-  min-height: 980px;
+  height: auto;
+  min-height: 100vh;
   padding: 10px 0;
-  overflow-y: auto;
+  overflow-y: visible;
   color: #ffffff;
   background: #172a40;
   border-right: 3px solid #000000;
@@ -66,13 +67,16 @@ button {
   align-items: center;
   justify-content: center;
   padding: 15px 0;
+  border: 0;
   border-bottom: 2px solid #8d8d8d;
   color: #d4e0ff;
+  background: transparent;
   font-family: 'Space Mono', 'Courier New', monospace;
-  font-size: 58px;
+  font-size: 54px;
   font-weight: 700;
   line-height: 1;
   white-space: nowrap;
+  cursor: pointer;
 }
 
 .incident-section {
@@ -181,10 +185,6 @@ button {
     filter 100ms ease;
 }
 
-.tab-button:hover {
-  filter: brightness(1.22);
-}
-
 .tab-button:active {
   filter: brightness(1.38);
 }
@@ -225,6 +225,10 @@ button {
   background: #274466;
 }
 
+.tab-button--sidebar:not(.is-active):hover {
+  background: #203a56;
+}
+
 .main-panel {
   display: flex;
   flex: 1 1 auto;
@@ -253,6 +257,7 @@ button {
   align-self: center;
   align-items: center;
   justify-content: center;
+  gap: 0.45em;
   height: 56px;
   padding: 0 16px;
   border: 3px solid #000000;
@@ -311,6 +316,10 @@ button {
   font-weight: 600;
 }
 
+.tab-button--top:not(.is-active):hover {
+  background: #536b86;
+}
+
 .main-content {
   display: flex;
   flex: 1 1 auto;
@@ -331,6 +340,7 @@ button {
 }
 
 .kpi-card {
+  position: relative;
   display: flex;
   flex: 0 1 250px;
   flex-direction: column;
@@ -346,16 +356,26 @@ button {
   text-align: center;
 }
 
-.kpi-label,
-.kpi-value {
+.kpi-label {
+  position: absolute;
+  top: 0;
+  right: 8px;
+  left: 8px;
   display: flex;
-  flex: 1 1 0;
-  width: 100%;
-  min-height: 0;
+  height: 50%;
   align-items: center;
   justify-content: center;
   margin: 0;
   line-height: 1.1;
+}
+
+.kpi-value-container {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(4px);
 }
 
 .kpi-label {
@@ -364,8 +384,10 @@ button {
 }
 
 .kpi-value {
-  font-size: 1.5rem;
-  font-weight: 500;
+  margin: 0;
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.1;
 }
 
 .visualization-row {
@@ -442,11 +464,15 @@ button {
 
 @media (max-width: 1450px) {
   .sidebar {
-    flex-basis: 330px;
+    flex-basis: 290px;
   }
 
   .brand {
-    font-size: 46px;
+    font-size: 40px;
+  }
+
+  .resilience-toggle__option {
+    font-size: 0.875rem;
   }
 
   .tab-button--sidebar {
@@ -461,6 +487,8 @@ button {
   .regenerate-button {
     flex-basis: 220px;
     height: 54px;
+    gap: 0.35em;
+    padding: 0 12px;
     font-size: 1.125rem;
   }
 
@@ -485,13 +513,17 @@ button {
   }
 
   .kpi-value {
-    font-size: 1.25rem;
+    font-size: 1.375rem;
   }
 }
 
 @media (max-width: 1080px) {
   .sidebar {
-    flex-basis: 280px;
+    flex-basis: 240px;
+  }
+
+  .brand {
+    font-size: 32px;
   }
 
   .tab-button--sidebar {
@@ -507,7 +539,9 @@ button {
   }
 
   .resilience-toggle__option {
-    font-size: 0.75rem;
+    padding-right: 2px;
+    padding-left: 2px;
+    font-size: 0.6875rem;
   }
 
   .top-bar {
@@ -516,9 +550,11 @@ button {
   }
 
   .regenerate-button {
-    flex-basis: 170px;
+    flex-basis: 190px;
     height: 52px;
-    font-size: 1rem;
+    gap: 0.25em;
+    padding: 0 8px;
+    font-size: 0.875rem;
   }
 
   .tab-button--top {
